@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin WiFi System</title>
+        <link rel="stylesheet" href="ADMIN.css">
+        <link rel="icon" type="image/x-icon" href="CS LOGO.png">
+    <style>
+        body {
+            background-color: #f8f0ff; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+    </style>
+    </head>
+
+    <body>
+        <div class="app-container">
+            
+            <header class="head">
+                <div class="icon-container">
+                    <img src="lock.png" alt="WiFi Icon">
+                </div>
+                <h1>College of Sciences Application System</h1>
+                <p>Welcome Admin, how may I help you?</p>
+            </header>
+
+            <main class="content">
+                <a href="ADMIN.html" class="AdminSection">
+                    <img src="clipboard.png" alt="list" class="list-image">
+                    <div class="text">
+                        <h1>Registered Students List</h1>
+                        <p>List of students in the system</p>
+                    </div>
+                </a>
+
+                <a href="admin student connection list.html" class="ListSection">
+                    <img src="internet-access.png" alt="Access" class="wifi-image">
+                    <div class="text">
+                        <h1>Internet Access</h1>
+                        <p>List of students that connects to the internet</p>
+                    </div>
+                </a>      
+                
+                <a href="Admin chat support.html" class="ChatSection">
+                    <img src="chat.png" alt="chat" class="chat-image">
+                    <div class="text">
+                        <h1>Chat with the students</h1>
+                        <p>You can chat with the students for their help</p>
+                    </div>
+                </a>
+            </main>
+        </div>
+
+        <audio id="notifSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
+
+        <script>
+            const notifSound = document.getElementById('notifSound');
+            const notifBadge = document.getElementById('notifBadge');
+
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'studentMessage' && e.newValue) {
+                    const text = e.newValue;
+                    
+                    // 1. Save to shared history so it appears when you switch pages
+                    const history = JSON.parse(localStorage.getItem('chatHistory')) || [];
+                    history.push({ text: "Student: " + text, type: 'received' });
+                    localStorage.setItem('chatHistory', JSON.stringify(history));
+
+                    // 2. Clear the trigger so it doesn't fire twice
+                    localStorage.removeItem('studentMessage');
+
+                    // 3. Visual and Audio Notifications
+                    notifSound.play().catch(() => {});
+                    if(notifBadge) notifBadge.style.display = 'block';
+                    document.title = "(!) New Message";
+                }
+            });
+        </script>
+    </body>
+</html>

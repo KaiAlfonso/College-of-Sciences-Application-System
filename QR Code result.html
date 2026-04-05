@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Student WiFi System</title>
+        <link rel="stylesheet" href="CS Net.css">
+        <link rel="icon" type="image/x-icon" href="CS LOGO.png">
+    </head>
+
+    <body>
+        <div class="page-wrapper">
+            <a href="PSU Net.html" class="back"> <- back to menu</a>
+                
+                <div class="headSection">
+                    <h1>QR Code Generator</h1>
+                    <p>Register your student ID for internet access</p>
+
+                    <div class="box">
+                        <div id="qrcode-canvas"></div>
+                        <div id="details" class="student-info"></div>
+                    </div>
+                    
+                    <div class="button-container">
+                        <button id="downloadBtn" class="Download">
+                            <img src="downloads.png" alt="Download Icon" style="width: 20px; vertical-align: middle; margin-right: 10px;">
+                            Download QR Code
+                        </button>
+                        <a href="QR Code Section.html" class="GenerateAnother">Generate Another QR Code</a>
+                    </div>
+                </div>
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+        <script>
+            const QRContainer = document.getElementById("qrcode-canvas");
+            const detailsContainer = document.getElementById("details");
+            const downloadBtn = document.getElementById("downloadBtn");
+
+            const studentID = localStorage.getItem("lastGeneratedID");
+            const studentName = localStorage.getItem("lastStudentName") || "N/A";
+            const yearLevel = localStorage.getItem("lastYearLevel") || "N/A";
+            const filename = localStorage.getItem("lastFilename") || "student-qr.png";
+
+            if (studentID) {
+                new QRCode(QRContainer, {
+                    text: studentID,
+                    width: 200,
+                    height: 200
+                });
+
+                detailsContainer.innerHTML = `
+                    <p>Name: <span>${studentName ? studentName : "Not Entered"}</span></p>
+                    <p>Year Level: <span>${yearLevel ? yearLevel : "Not Entered"}</span></p>
+                    <p>Student ID: <span>${studentID}</span></p>
+                `;
+
+                downloadBtn.addEventListener("click", () => {
+                    const img = QRContainer.querySelector("img");
+                    if (img) {
+                        const link = document.createElement("a");
+                        link.href = img.src;
+                        link.download = filename;
+                        link.click();
+                    } else {
+                        alert("QR Code is still generating...");
+                    }
+                });
+
+            } else {
+                detailsContainer.innerHTML = "<p style='color:red;'>Error: No Registration Data Found.</p>";
+            }
+        </script>
+    </body>
+</html>

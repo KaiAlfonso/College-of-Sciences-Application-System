@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Student WiFi System</title>
+        <link rel="stylesheet" href="CS Net.css">
+        <link rel="icon" type="image/x-icon" href="CS LOGO.png">
+    </head>
+
+    <body>
+        <div class="page-wrapper">
+            <a href="PSU Net.html" class="back"> <- back to menu</a>
+
+                <div class="Section">
+                    <h1>WiFi Access Scanner</h1>
+                        <div class="contains">
+                            <h3 id="greeting">Hello!</h3>
+                        </div>
+                        <div class="CameraPermission">
+                            <img src="cellphone-in-a-hand.png">
+                            <h4>Request Camera Permission</h4>
+                            <a href="Part4.html">Open Camera</a>
+                            <a href="Part 3.html">Scan an Image File</a>
+                        </div>
+                    <a href="WIFI Access Scanner.html" class="CancelScan">Cancel Scan</a>
+                </div>
+            </a>
+        </div>
+
+        <script>
+            function setGreeting() {
+            const currentHour = new Date().getHours();
+            const greetingElement = document.getElementById("greeting");
+            let message = "Good night User!"; // Default fallback
+
+            if (currentHour >= 5 && currentHour < 12) {
+                message = "Good Morning User!";
+            } else if (currentHour >= 12 && currentHour < 18) {
+                message = "Good Afternoon User!";
+            } else if (currentHour >= 18 && currentHour < 22) {
+                message = "Good Evening User!";
+            }
+
+            greetingElement.innerText = message;
+        }
+
+        setGreeting();
+        </script>
+    </body>
+</html>

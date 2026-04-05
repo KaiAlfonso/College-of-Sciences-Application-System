@@ -1,0 +1,308 @@
+body {
+    font-family: 'Soqoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F4F7F6;
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-container {
+    width: 375px;
+    min-height: 750px;
+    background-color: #fdf8ff;
+    border: 2px solid;
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.head {
+    background-color: #5cb85c;
+    color: white;
+    text-align: center;
+    padding: 40px 20px 80px 20px;
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.head h1 {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.head p {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.icon-container {
+    background-color: rgb(255, 255, 255);
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 15px auto;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.icon-container img {
+    width: 50px;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.list-image, .wifi-image, .chat-image {
+    height: 50px;
+    width: 50px;
+    object-fit: contain;
+}
+
+.list {
+    display: flex;
+    flex: 100%;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+}
+
+.list th {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: large;
+    padding: 15px;
+    text-align: left;
+    text-align: center;
+    background-color: green;
+}
+
+.list tbody {
+    text-align: center;
+}
+
+.AdminSection, .ListSection, .ChatSection {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 90%;
+    max-width: 320px;
+    gap: 15px;
+    background-color: #38c172;
+    padding: 15px 25px;
+    border-radius: 100px;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn-pauseAll {
+    background-color: lightgreen;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-pauseSome {
+    background-color: orange;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.text {
+    padding-top: 5px;
+}
+
+.text h1 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.back {
+    color: #4a90e2;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.headSection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: white;
+    height: 100%;
+    width: 90%;
+    margin: 20px 30px;
+    border-radius: 20px;
+    padding: 40px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    font-family: 'Georgia', serif;
+    font-style: italic;
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+#adminList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.student-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.student-card:hover {
+    transform: translateY(-5px);
+}
+
+.student-card img {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    margin-right: 20px;
+}
+
+.info-box p {
+    margin: 5px 0;
+    color: #34495e;
+}
+
+.info-box strong {
+    color: #2c3e50;
+}
+
+small {
+    color: #95a5a6;
+    display: block;
+    margin-top: 10px;
+}
+
+table {
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    border: 2px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+.action-btn {
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+@media screen and (max-width: 600px) {
+    table thead {
+        display: none;
+    }
+
+    tr {
+        display: block;
+        border: 1px solid #673ab7;
+        margin-bottom: 5px;
+        border-radius: 5px;
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #673ab7;
+    }
+}
+
+.admin-actions {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.btn-clear {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-back {
+    background-color: #34495e;
+    color: white;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.btn-clear:hover, .btn-back:hover, .btn-pauseAll:hover, .btn-pauseSome:hover {
+    background-color: green;
+}

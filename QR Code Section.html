@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Student WiFi System</title>
+        <link rel="stylesheet" href="CS Net.css">
+        <link rel="icon" type="image/x-icon" href="CS LOGO.png">
+    </head>
+
+    <body>
+        <div class="page-wrapper">
+            <a href="PSU Net.html" class="back"> <- back to menu</a>
+                
+                <div class="headSection">
+                    <h1>QR Code Generator</h1>
+                    <p>Register your student ID for internet access</p>
+
+                    <div class="form">
+                        <form>
+                            <label>Student Name <span>*</span></label>
+                            <br>
+                            <input type="text" id="StudentName" placeholder="e.g., Dela Cruz, Juan A.">
+                            <br>
+                            <label>Year Level <span>*</span></label>
+                            <br>
+                            <input type="text" id="YearLevel" placeholder="e.g., BSIT 2 Block 1">
+                            <br>
+                            <label>Student ID <span>*</span></label>
+                            <br>
+                            <input type="text" id="StudentID" placeholder="e.g., 2024-8-0001" required>
+                            <br>                          
+                            <label>QR Code Filename <span>*</span></label>
+                            <br>
+                            <input type="text" id="filename" placeholder="e.g., Name.png">
+                            <br>
+                    </div>
+                    
+                    <a href="QR Code result.html" class="Generator">Generate QR code</a>
+                </div>
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+            <script>
+                document.querySelector(".Generator").addEventListener("click", function(e) {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById("StudentName").value;
+                    const level = document.getElementById("YearLevel").value;
+                    const id = document.getElementById("StudentID").value;
+                    const filename = document.getElementById("filename").value || `${name}.png`;
+
+                    if(!id || !name) { 
+                        alert("Please fill in Student Name and ID");
+                        return;
+                    }
+
+                    const tempDiv = document.createElement("div");
+                    const qrcode = new QRCode(tempDiv, {
+                        text: id,
+                        width: 256,
+                        height: 256
+                    });
+
+                    setTimeout(() => {
+                        const qrImage = tempDiv.querySelector("img").src;
+
+                        const studentData = {
+                            name,
+                            level, 
+                            id,
+                            qrImage,
+                            timestamp: new Date().toLocaleString()
+                        };
+
+                        let studentList = JSON.parse(localStorage.getItem("registeredStudents") || "[]");
+                        studentList.push(studentData);
+                        localStorage.setItem("registeredStudents", JSON.stringify(studentList));
+                        
+                        localStorage.setItem("lastStudentName", name);
+                        localStorage.setItem("lastYearLevel", level);
+                        localStorage.setItem("lastGeneratedID", id);
+                        localStorage.setItem("lastFilename", filename);
+                    
+                        const downloadLink = document.createElement("a");
+                        downloadLink.href = qrImage;
+                        downloadLink,download = filename;
+                        downloadLink.click();
+
+                        window.location.href = "QR Code result.html";
+                    
+                    }, 100)
+                });
+            </script>
+    </body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student WiFi System</title>
+    <link rel="stylesheet" href="CS Net.css">
+    <link rel="icon" type="image/x-icon" href="CS LOGO.png">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <a href="Administrative.html" class="back" onclick="clearMessage()"> <- back to menu</a>
+            
+        <div class="headSection">
+            <h1>Chat with the student/s</h1>
+            <div class="chatbox">
+                <div id="messageDisplay">
+                    <div class="msg received">....</div>
+                </div>
+
+                <form class="inputArea" id="chatForm">
+                    <input type="text" id="msgInput" placeholder="Type your concern..." autocomplete="off">
+                    <button type="submit" style="cursor:pointer; border-radius: 10px; padding: 0 10px;">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <audio id="notifSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
+
+    <script>
+        const chatForm = document.getElementById('chatForm');
+        const msgInput = document.getElementById('msgInput');
+        const messageDisplay = document.getElementById('messageDisplay');
+        const notifSound = document.getElementById('notifSound');
+
+        window.onload = () => {
+            const history = JSON.parse(localStorage.getItem('chatHistory')) || [];
+            messageDisplay.innerHTML = ''; 
+            history.forEach(msg => renderMessage(msg.text, msg.type));
+            
+            // Request permission for browser pop-up notifications
+            if (Notification.permission !== "granted") {
+                Notification.requestPermission();
+            }
+        };
+
+        // THE MAGIC PART: Listen for the student's message
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'studentMessage' && e.newValue) {
+                const incomingText = "Student: " + e.newValue;
+                
+                // 1. Display on screen
+                addMessage(incomingText, 'received', true);
+                
+                // 2. Play Sound
+                notifSound.currentTime = 0;
+                notifSound.play().catch(err => console.log("Audio play blocked until user interacts with page."));
+                
+                // 3. Browser Pop-up
+                if (Notification.permission === "granted") {
+                    new Notification("New Student Message", {
+                        body: e.newValue,
+                        icon: "CS LOGO.png"
+                    });
+                }
+            }
+        });
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = msgInput.value.trim();
+            if (text !== "") {
+                addMessage("Admin: " + text, 'sent', true);
+                
+                // Send to student side
+                localStorage.setItem('adminMessage', text);
+                localStorage.removeItem('adminMessage'); 
+                
+                msgInput.value = '';
+            }
+        });
+
+        function addMessage(text, type, save = false) {
+            renderMessage(text, type);
+            if (save) {
+                const history = JSON.parse(localStorage.getItem('chatHistory')) || [];
+                history.push({ text, type });
+                localStorage.setItem('chatHistory', JSON.stringify(history));
+            }
+        }
+
+        function renderMessage(text, type) {
+            const div = document.createElement('div');
+            div.classList.add('msg', type);
+            div.textContent = text;
+            messageDisplay.appendChild(div);
+            messageDisplay.scrollTop = messageDisplay.scrollHeight;
+        }
+
+        function clearMessage() {
+            localStorage.removeItem("chatHistory");
+            location.reload();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Student WiFi System</title>
+        <link rel="stylesheet" href="CS Net.css">
+        <link rel="icon" type="image/x-icon" href="CS LOGO.png">
+    </head>
+
+    <body>
+        <div class="page-wrapper">
+            <a href="PSU Net.html" class="back"> <- back to menu</a>
+
+                <div class="Section">
+                    <h1>WiFi Access Scanner</h1>
+                    <div class="contains">
+                        <h3 id="greeting">Hello!</h3>
+                    </div>
+                    
+                    <h3 class="SectionText">Select Duration</h3>
+                    <div class="container">
+                        <div class="Time">    
+                            <h1>1 Minute</h1>
+                            <p>1 Minute</p>
+                        </div>
+                        <div class="Time">
+                            <h1>5 Minutes</h1>
+                            <p>5 Minutes</p>
+                        </div>
+                        <div class="Time">    
+                            <h1>10 Minutes</h1>
+                            <p>10 Minutes</p>
+                        </div>
+                        <div class="Time">
+                            <h1>30 Minutes</h1>
+                            <p>30 Minutes</p>
+                        </div>
+                        <div class="Time">    
+                            <h1>1 Hour</h1>
+                            <p>60 Minutes</p>
+                        </div>
+                        <div class="Time">
+                            <h1>2 Hours</h1>
+                            <p>120 Minutes</p>
+                        </div>
+                        <div class="Time">    
+                            <h1>3 Hours</h1>
+                            <p>180 Minutes</p>
+                        </div>
+                        <div class="Time">    
+                            <h1>4 Hours</h1>
+                            <p>240 Minutes</p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <script>
+            function initializePage() {
+                const currentHour = new Date().getHours();
+                const greetingElement = document.getElementById("greeting");
+                
+                // Retrieve the scanned ID from localStorage
+                const studentID = localStorage.getItem("studentName") || "Unknown";
+                
+                let message = "Good night"; 
+                if (currentHour >= 5 && currentHour < 12) message = "Good Morning";
+                else if (currentHour >= 12 && currentHour < 18) message = "Good Afternoon";
+                else if (currentHour >= 18 && currentHour < 22) message = "Good Evening";
+
+                greetingElement.innerText = `${message}! (ID: ${studentID})`;
+
+                const timeBoxes = document.querySelectorAll(".Time");
+                timeBoxes.forEach(box => {
+                    box.style.cursor = "pointer";
+                    box.addEventListener("click", function() {
+                        // 1. Get the duration text (e.g., "30 Minutes" or "1 Hour")
+                        const durationText = this.querySelector("h1").innerText;
+                        
+                        // 2. Convert that text into total minutes
+                        let minutesToAdd = 0;
+                        if (durationText.includes("Minute")) {
+                            minutesToAdd = parseInt(durationText);
+                        } else if (durationText.includes("Hour")) {
+                            minutesToAdd = parseInt(durationText) * 60;
+                        }
+
+                        // 3. Calculate the expiry time (Current Time + Minutes)
+                        const now = new Date().getTime();
+                        const expiryTime = now + (minutesToAdd * 60 * 1000);
+
+                        const newConnection = {
+                            name: "Student", // You could store the real name here later
+                            id: studentID,
+                            expiryTime: expiryTime, // Crucial for the admin countdown
+                            status: "Connected",
+                            startTime: new Date().toLocaleString()
+                        };
+
+                        // 4. Save to the shared database (localStorage)
+                        let connections = JSON.parse(localStorage.getItem("studentConnections")) || [];
+                        connections.push(newConnection);
+                        localStorage.setItem("studentConnections", JSON.stringify(connections));
+
+                        alert(`Success! WiFi access granted for ${durationText}.`);
+                        
+                        // Optional: Redirect back to a main page after success
+                        // window.location.href = "PSU Net.html";
+                    });
+                });
+            }
+
+            initializePage();
+        </script>
+    </body>
+</html>

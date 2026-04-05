@@ -1,0 +1,65 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin WiFi System</title>
+        <link rel="stylesheet" href="ADMIN.css">
+        <link rel="icon" type="image/x-icon" href="CS LOGO.png">
+    
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column; 
+                justify-content: center; 
+                align-items: center;    
+                min-height: 100vh;      
+                background-color: #f3e5f5; 
+                font-family: sans-serif;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h2>Registered Students List</h2>
+
+        <div class="admin-actions">
+            <a href="Administrative.html" class="btn-back">Back to Menu</a>
+            <button class="btn-clear" onclick="clearDatabase()">Clear All Records</button>
+        </div>
+        
+        <div id="adminList"></div>
+
+        <script>
+            const list = JSON.parse(localStorage.getItem("registeredStudents") || "[]");
+            const container = document.getElementById("adminList");
+
+            if (list.length === 0) {
+                container.innerHTML = "<p style='text-align:center; width:100%;'>No students registered yet.</p>";
+            } else {
+                list.reverse().forEach(student => {
+                    container.innerHTML += `
+                        <div class="student-card" style="border:1px solid #ccc; margin:10px; padding:15px; display:flex; align-items:center; background:#fff; border-radius:10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                            <img src="${student.qrImage}" width="100" alt="Student QR" style="margin-right:20px; border:1px solid #eee;">
+                            <div class="info-box">
+                                <p><strong>Name:</strong> ${student.name}</p>
+                                <p><strong>ID:</strong> ${student.id}</p>
+                                <p><strong>Level:</strong> ${student.level}</p>
+                                <small style="color:#666;">Registered: ${student.timestamp}</small>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            function clearDatabase() {
+                if(confirm("Are you sure you want to delete all registered student records? This cannot be undone.")) {
+                    localStorage.removeItem("registeredStudents");
+                    location.reload();
+                }
+            }
+        </script>
+    </body>
+</html>

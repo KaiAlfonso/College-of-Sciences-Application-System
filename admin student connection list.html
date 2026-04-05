@@ -1,0 +1,165 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin WiFi System</title>
+        <link rel="stylesheet" href="ADMIN.css">
+        <link rel="icon" type="image/x-icon" href="CS LOGO.png">
+        <style>
+            body {
+                padding: 20px;
+                display: flex;
+                flex-direction: column; 
+                align-items: center;    
+                min-height: 100vh;      
+                background-color: #f3e5f5; 
+                font-family: sans-serif;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h2>Students Connection List</h2>
+        
+        <div class="admin-actions">
+            <a href="Administrative.html" class="btn-back">Back to Menu</a>
+            <button class="btn-clear" onclick="clearDatabase()">Clear All Records</button>
+            <button class="btn-pauseAll" onclick="PauseAll()">Pause All Students</button>
+        </div>
+
+        <div class="list" id="connectionlist">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Year Level</th>
+                        <th>Student ID</th>
+                        <th>Time Remaining</th>
+                        <th>Status</th>
+                        <th>Action</th> </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <script>
+            function loadConnections() {
+                const tbody = document.querySelector("table tbody");
+                const connections = JSON.parse(localStorage.getItem("studentConnections")) || [];
+                const registeredList = JSON.parse(localStorage.getItem("registeredStudents") || "[]");
+                const now = new Date().getTime();
+
+                // 1. Filter out expired students (unless paused)
+                const activeConnections = connections.filter(conn => {
+                    if (conn.isPaused) return true; 
+                    return conn.expiryTime > now;
+                });
+
+                // Update storage if any records were removed due to expiration
+                if (activeConnections.length !== connections.length) {
+                    localStorage.setItem("studentConnections", JSON.stringify(activeConnections));
+                }
+
+                tbody.innerHTML = "";
+
+                if (activeConnections.length === 0) {
+                    tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>No active connections</td></tr>";
+                    return;
+                }
+
+                activeConnections.forEach((conn, index) => {
+                    const registeredList = JSON.parse(localStorage.getItem("registeredStudents") || "[]");
+    
+                    console.log("Connection ID:", conn.id);
+                    console.log("Registered List:", registeredList);
+
+                    const studentInfo = registeredList.find(s => String(s.id || s.studentID || "").trim() === String(conn.id || "").trim());
+
+                    const displayName = studentInfo ? (studentInfo.name || studentInfo.fullName || studentInfo.username) : (conn.name || "Unknown Student");
+                    const displayLevel = studentInfo ? (studentInfo.year || studentInfo.yearLevel || studentInfo.level || studentInfo.grade) : "N/A";
+
+                    // 3. Calculate Time Strings
+                    let displayTime;
+                    if (conn.isPaused) {
+                        const totalSeconds = Math.floor(conn.remainingTime / 1000);
+                        const m = Math.floor(totalSeconds / 60);
+                        const s = totalSeconds % 60;
+                        displayTime = `${m}m ${s}s (Paused)`;
+                    } else {
+                        const timeLeft = conn.expiryTime - now;
+                        const totalSeconds = Math.max(0, Math.floor(timeLeft / 1000));
+                        const m = Math.floor(totalSeconds / 60);
+                        const s = totalSeconds % 60;
+                        displayTime = `${m}m ${s}s`;
+                    }
+
+                    // 4. Build the Row
+                    const row = document.createElement("tr");
+                        row.innerHTML = `
+                            <td data-label="Name">${displayName}</td>
+                            <td data-label="Year Level">${displayLevel}</td> 
+                            <td data-label="Student ID">${conn.id || "Unknown"}</td>
+                            <td data-label="Time" style="font-family: monospace; color: ${conn.isPaused ? '#757575' : '#d32f2f'}; font-weight: bold;">
+                                ${displayTime}
+                            </td>
+                            <td data-label="Status" style="color: ${conn.isPaused ? 'orange' : 'green'}; font-weight: bold;">
+                                ${conn.isPaused ? 'Paused' : 'Connected'}
+                            </td>
+                            <td data-label="Action">
+                                <button class="action-btn" onclick="toggleConnection(${index})">
+                                    ${conn.isPaused ? 'Continue' : 'Pause'}
+                                </button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                });
+            }
+
+            // --- RESTORED MISSING FUNCTIONS ---
+
+            function toggleConnection(index) {
+                let connections = JSON.parse(localStorage.getItem("studentConnections")) || [];
+                const now = new Date().getTime();
+                let conn = connections[index];
+
+                if (!conn.isPaused) {
+                    conn.isPaused = true;
+                    conn.remainingTime = conn.expiryTime - now;
+                } else {
+                    conn.isPaused = false;
+                    conn.expiryTime = now + (conn.remainingTime || 0);
+                }
+
+                localStorage.setItem("studentConnections", JSON.stringify(connections));
+                loadConnections();
+            }
+
+            function PauseAll() {
+                let connections = JSON.parse(localStorage.getItem("studentConnections")) || [];
+                const now = new Date().getTime();
+
+                connections.forEach(conn => {
+                    if (!conn.isPaused) {
+                        conn.isPaused = true;
+                        conn.remainingTime = conn.expiryTime - now;
+                    }
+                });
+
+                localStorage.setItem("studentConnections", JSON.stringify(connections));
+                loadConnections();
+            }
+
+            function clearDatabase() {
+                if(confirm("Are you sure you want to delete all connection records?")) {
+                    localStorage.removeItem("studentConnections");
+                    loadConnections();
+                }
+            }
+
+            // Refresh every second for the countdown effect
+            setInterval(loadConnections, 1000);
+            window.onload = loadConnections;
+        </script>
+    </body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Student WiFi System</title>
+        <link rel="stylesheet" href="CS Net.css">
+        <link rel="icon" type="image/x-icon" href="CS LOGO.png">
+    </head>
+
+    <body>
+        <div class="page-wrapper">
+            <a href="PSU Net.html" class="back"> <- back to menu</a>
+
+                <div class="Section">
+                    <h1>WiFi Access Scanner</h1>
+                    <div class="contains">
+                        <h3 id="greeting">Hello!</h3>
+                    </div>
+                        <div class="uploadScanner">
+                            <img src="zoom-out.png">
+                            <div class="upload">
+                                <h4>Choose Image - No image choosen</h4>
+                                <p>Or drop an image to scan</p>
+                            </div>
+                        </div>
+                    <a href="Part 2.html" class="CancelScan">Cancel Scan</a>
+                </div>
+            </a>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+        <script>
+            const uploadArea = document.querySelector(".uploadScanner");
+            
+            const fileInput = document.createElement("input");
+            fileInput.type = "file";
+            fileInput.accept = "image/*";
+
+            uploadArea.onclick = () => fileInput.click();
+
+            fileInput.onchange = e => {
+                const file = e.target.files[0];
+                if (file) processFile(file);
+            };
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            uploadArea.addEventListener('dragover', () => {
+                uploadArea.style.borderColor = "green";
+                uploadArea.style.backgroundColor = "rgba(0, 128, 0, 0.1)";
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.borderColor = "";
+                uploadArea.style.backgroundColor = "";
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                uploadArea.style.borderColor = "";
+                uploadArea.style.backgroundColor = "";
+                
+                const dt = e.dataTransfer;
+                const file = dt.files[0];
+
+                if (file && file.type.startsWith('image/')) {
+                    processFile(file);
+                } else {
+                    alert("Please drop a valid image file.");
+                }
+            });
+
+            function setGreeting() {
+                const currentHour = new Date().getHours();
+                const greetingElement = document.getElementById("greeting");
+                let message = "Good night User!"; 
+
+                if (currentHour >= 5 && currentHour < 12) {
+                    message = "Good Morning User!";
+                } else if (currentHour >= 12 && currentHour < 18) {
+                    message = "Good Afternoon User!";
+                } else if (currentHour >= 18 && currentHour < 22) {
+                    message = "Good Evening User!";
+                }
+
+                greetingElement.innerText = message;
+            }
+
+            setGreeting();
+            
+            function processFile(file) {
+                const statusText = uploadArea.querySelector("h4");
+                statusText.innerText = "Scanning: " + file.name;
+
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement("canvas");
+                        const ctx = canvas.getContext("2d");
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        ctx.drawImage(img, 0, 0);
+                        
+                        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                        const code = jsQR(imageData.data, imageData.width, imageData.height);
+
+                        if (code) {
+                            localStorage.setItem("lastscannedID", code.data); 
+                            alert("Access Granted for Student ID: " + code.data);
+                            window.location.href = "Time Duration.html";
+                        } else {
+                            alert("No valid QR Code found in this image.");
+                            statusText.innerText = "Choose Image - No image chosen";
+                        }
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,454 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f0ff; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 375px; 
+    min-height: 750px; 
+    background-color: #fdf8ff;
+    border: 2px solid;
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.head {
+    background-color: #5cb85c;
+    color: white;
+    text-align: center;
+    padding: 40px 20px 80px 20px;
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.icon-container {
+    background-color: #007bff;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 15px auto;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.icon-container img {
+    width: 50px;
+}
+
+.head h1 {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.head p {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.qr-image, .wifi-image, .chat-image {
+    height: 50px;
+    width: 50px;
+    object-fit: contain;
+}
+
+.QRCodeSection, .WIFISection, .ChatSection {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 600px;
+    gap: 15px;
+    background-color: #38c172; 
+    padding: 15px 25px;
+    border-radius: 100px;      
+    color: white;
+    font-family: Arial, sans-serif;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.text {
+    padding-top: 5px;
+}
+
+.text h1 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.text-group p {
+    margin: 0;
+    font-size: 12px;
+    font-style: italic;
+    font-family: Georgia, serif; /* Serifs give it that elegant look */
+    opacity: 0.9;
+    text-align: center;
+}
+
+.back {
+    color: #4a90e2;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.headSection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: white;
+    height: 100%;
+    width: 90%;
+    margin: 20px 30px;
+    border-radius: 20px;
+    padding: 40px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    font-family: 'Georgia', serif;
+    font-style: italic;
+}
+
+.form {
+    margin-top: 20px;
+    padding-top: 10px;
+}
+
+input {
+    width: 500px;
+    height: 30px;
+    border-radius: 10px;
+    padding: 15px;
+    opacity: 0.8;
+    display: block;
+    font-family: 'Courier New', Courier, monospace;
+    font-style: italic;
+}
+
+label {
+    padding-bottom: 1px;
+}
+
+span {
+    color: red;
+}
+
+.Section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: white;
+    height: 80%;
+    width: 100%;
+    max-width: 650px;
+    border-radius: 20px;
+    padding: 40px;
+    margin: 20px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    font-family: 'Georgia', serif;
+    font-style: italic;
+}
+
+.section h1, p {
+    text-align: justify;
+}
+
+.camera-icon {
+    width: 100px;
+    height: auto;
+    margin: 20px 0;
+}
+
+.student-info {
+    margin-top: 5px;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+.student-info p {
+    font-weight: bold;
+}
+
+.student-info span {
+    font-weight: normal;
+}
+
+.Generator {
+    background-color: green;
+    color: white;
+    width: 500px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    font-weight: 900;
+    font-size: larger;
+    font-family: 'Courier New', Courier, monospace;
+    font-style: italic;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+.CancelScan {
+    text-decoration: none;
+    color: black;
+    background-color: white;
+    border-style: solid;
+    border-radius: 25px;
+    padding: 10px;
+    width: 500px;
+    height: 50px;
+}
+
+.CameraPermission {
+    border-style: solid;
+    width: 500px;
+    height: 200px;
+    margin: 25px;
+    padding: 10px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.CameraPermission a {
+    color: black;
+}
+
+.CameraPermission img {
+    height: 80px;
+    float: none;
+    margin: 0;
+}
+
+.Camera {
+    border-style: solid;
+    width: 600px;
+    height: 550px;
+    margin: 25px;
+    padding: 10px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.uploadScanner {
+    border-style: solid;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.uploadScanner img {
+    height: 90px;
+    width: 90px;
+    margin-top: 20px;
+}
+
+.upload {
+    border-style: dashed;
+    width: 500px;
+    margin: 20px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0,  0.3);
+}
+
+.upload p {
+    text-align: center;
+}
+
+.Time {
+    border: 5px solid #d1d9e6;
+    border-radius: 30px;
+    padding: 20px;
+    margin: 5px;
+    width: 250px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.Time:hover {
+    background-color: #f8f9fa;
+    border-color: #a0a0a0;
+}
+
+.Time p {
+    text-align: center;
+}
+
+.SectionText {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 600px;
+}
+
+.box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(128, 128, 128, 0.2);
+    margin: 20px auto;
+    overflow: hidden;
+    margin-bottom: 20px;
+    width: 500px;
+    height: 350px;
+    border-radius: 25px;
+}
+
+.box img, .box canvas {
+    display: block;
+}
+
+.Download, .GenerateAnother {
+    background-color:green;
+    min-height: 40px;
+    width: 900px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 900;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 15px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+}
+
+.contains h3 {
+    margin: 0;
+    color: green;
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.chatbox {
+    background-color: white;
+    border-radius: 25px;
+    border: 5px solid black;
+    width: 550px;
+    height: 550px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#messageDisplay {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.inputArea {
+    padding: 15px;
+    border-top: 2px solid #eee;
+    display: flex;
+    gap: 5px;
+}
+
+.inputArea input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.msg {
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.sent {
+    background-color: #007bff;
+    color: white;
+    align-self: flex-end;
+}
+
+.received {
+    background-color: #e9e9eb;
+    color: black;
+    align-self: flex-start;
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: #1a1a1a;
+    font-size: 0.85rem;
+}
+
+.footer p {
+    margin-bottom: 5px;
+}
